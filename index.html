@@ -67,6 +67,10 @@ li p.one-line{white-space:nowrap;font-size:min(1.1rem,calc((100vw - 84px) / 22.5
 .marquee{margin-top:16px;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}
 .track{--gap:12px;display:flex;gap:var(--gap);width:max-content;animation:scroll 45s linear infinite}
 .marquee:hover .track{animation-play-state:paused}
+.marquee.js{cursor:grab;touch-action:pan-y;-webkit-user-select:none;user-select:none}
+.marquee.js .track{animation:none;will-change:transform}
+.marquee.dragging{cursor:grabbing}
+.marquee img{-webkit-user-drag:none}
 .quote{width:240px;flex:none;margin:0;padding:16px 18px;border:1px solid var(--line);border-radius:12px;background:var(--card)}
 .quote blockquote{margin:0;font-size:.9rem;line-height:1.5}
 .quote figcaption{margin-top:10px;font-size:.78rem;color:var(--muted)}
@@ -107,7 +111,7 @@ footer{margin-top:48px;text-align:center;font-size:.8rem;color:var(--muted)}
 </header>
 <ol aria-label="Timeline">
 <li class="a now" style="--i:5"><time>2026 &ndash; Ongoing</time>
-<p class="one-line">Working on <a class="accent" href="https://thechubbitz.com" target="_blank" rel="noopener">@TheChubbitz<i class="fa-solid fa-arrow-up-right-from-square ext" aria-hidden="true"></i></a> <span class="note">&ndash; 240k followers</span></p>
+<p class="one-line">Working on <a class="accent" href="https://thechubbitz.com" target="_blank" rel="noopener">@TheChubbitz<i class="fa-solid fa-arrow-up-right-from-square ext" aria-hidden="true"></i></a> <span class="note">&ndash; 290k followers</span></p>
 <a class="frame frame-tall" href="https://thechubbitz.com/" target="_blank" rel="noopener" aria-label="Visit TheChubbitz website"><video src="/my-work/chubbitz-reel-1.mp4" poster="/my-work/chubbitz-reel-1-poster.webp" autoplay muted loop playsinline preload="auto" aria-hidden="true"></video></a>
 </li>
 <li class="a now" style="--i:6"><time>2025 &ndash; Ongoing</time>
@@ -121,12 +125,14 @@ footer{margin-top:48px;text-align:center;font-size:.8rem;color:var(--muted)}
 <figure class="quote"><blockquote>&ldquo;The rest of the team and I are very happy with the results, and I look forward to working with him again.&rdquo;</blockquote><figcaption class="who"><img src="/testimonials/ross.webp" width="28" height="28" alt=""><span><b>Ross</b> &middot; Creative Director</span></figcaption></figure>
 <figure class="quote"><blockquote>&ldquo;Quickly became an essential part of the team, we have no doubt he will bring the same energy to any future opportunity.&rdquo;</blockquote><figcaption class="who"><img src="/testimonials/nicolo.webp" width="28" height="28" alt=""><span><b>Nicolo</b> &middot; Director</span></figcaption></figure>
 <figure class="quote"><blockquote>&ldquo;An invaluable asset for getting us top-notch 3D renders for our website.&rdquo;</blockquote><figcaption class="who"><img src="/testimonials/ken.webp" width="28" height="28" alt=""><span><b>Ken</b> &middot; CEO</span></figcaption></figure>
+<figure class="quote"><blockquote>&ldquo;I&rsquo;m afraid Josiah has set the bar too high for our partnerships with creators. I keep trying to find more like him but he&rsquo;s truly the best of the best!&rdquo;</blockquote><figcaption class="who"><img src="/testimonials/fiona.webp" width="28" height="28" alt=""><span><b>Fiona Tran</b> &middot; Cofounder of KindaSorta Studio</span></figcaption></figure>
 <figure class="quote" aria-hidden="true"><blockquote>&ldquo;I recommend Josiah to anyone needing 3D product animations!&rdquo;</blockquote><figcaption class="who"><img src="/testimonials/benji.webp" width="28" height="28" alt=""><span><b>Benji</b> &middot; CEO</span></figcaption></figure>
 <figure class="quote" aria-hidden="true"><blockquote>&ldquo;Hits deadlines no matter what you throw at him. He&rsquo;s always an asset on any project.&rdquo;</blockquote><figcaption class="who"><img src="/testimonials/chris.webp" width="28" height="28" alt=""><span><b>Chris</b> &middot; Studio Head</span></figcaption></figure>
 <figure class="quote" aria-hidden="true"><blockquote>&ldquo;Extensive knowledge of 3D animation, and put together my vision seamlessly.&rdquo;</blockquote><figcaption class="who"><img src="/testimonials/elli.webp" width="28" height="28" alt=""><span><b>Elli</b> &middot; Co-CEO</span></figcaption></figure>
 <figure class="quote" aria-hidden="true"><blockquote>&ldquo;The rest of the team and I are very happy with the results, and I look forward to working with him again.&rdquo;</blockquote><figcaption class="who"><img src="/testimonials/ross.webp" width="28" height="28" alt=""><span><b>Ross</b> &middot; Creative Director</span></figcaption></figure>
 <figure class="quote" aria-hidden="true"><blockquote>&ldquo;Quickly became an essential part of the team, we have no doubt he will bring the same energy to any future opportunity.&rdquo;</blockquote><figcaption class="who"><img src="/testimonials/nicolo.webp" width="28" height="28" alt=""><span><b>Nicolo</b> &middot; Director</span></figcaption></figure>
 <figure class="quote" aria-hidden="true"><blockquote>&ldquo;An invaluable asset for getting us top-notch 3D renders for our website.&rdquo;</blockquote><figcaption class="who"><img src="/testimonials/ken.webp" width="28" height="28" alt=""><span><b>Ken</b> &middot; CEO</span></figcaption></figure>
+<figure class="quote" aria-hidden="true"><blockquote>&ldquo;I&rsquo;m afraid Josiah has set the bar too high for our partnerships with creators. I keep trying to find more like him but he&rsquo;s truly the best of the best!&rdquo;</blockquote><figcaption class="who"><img src="/testimonials/fiona.webp" width="28" height="28" alt=""><span><b>Fiona Tran</b> &middot; Cofounder of KindaSorta Studio</span></figcaption></figure>
 </div>
 </div>
 <div class="marquee logos" aria-label="Clients">
@@ -169,7 +175,34 @@ footer{margin-top:48px;text-align:center;font-size:.8rem;color:var(--muted)}
 <script>
 document.querySelectorAll('.copy').forEach((btn) => { const live=btn.parentElement.querySelector('.sr'); let timer; btn.addEventListener('click', async () => { const email=btn.dataset.email; try { await navigator.clipboard.writeText(email); } catch (e) { const t=document.createElement('textarea'); t.value=email; t.style.position='fixed'; t.style.opacity='0'; document.body.appendChild(t); t.select(); document.execCommand('copy'); t.remove(); } btn.classList.remove('copied'); void btn.offsetWidth; btn.classList.add('copied'); live.textContent='Email copied'; clearTimeout(timer); timer=setTimeout(() => { btn.classList.remove('copied'); live.textContent=''; }, 2200); }); });
 document.querySelectorAll('.yt').forEach((btn) => { btn.addEventListener('click', () => { const f=document.createElement('iframe'); f.src='https://www.youtube-nocookie.com/embed/'+btn.dataset.id+'?autoplay=1&rel=0'; f.title=btn.getAttribute('aria-label').replace(/^Play /,''); f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen'; f.allowFullscreen=true; const box=document.createElement('div'); box.className=btn.className.replace(' yt',''); box.appendChild(f); btn.replaceWith(box); }); });
-document.querySelectorAll('.logos').forEach((m) => { const tr=m.querySelector('.track'), first=tr.querySelector('[data-start]'); if (!first) return; const gap=parseFloat(getComputedStyle(tr).columnGap)||0, D=tr.getBoundingClientRect().width/2+gap/2; let T=m.clientWidth*0.6-(first.getBoundingClientRect().right-tr.getBoundingClientRect().left); while (T>0) T-=D; while (T<-D) T+=D; if (matchMedia('(prefers-reduced-motion: reduce)').matches) { m.scrollLeft=-T; return; } const dur=parseFloat(getComputedStyle(tr).animationDuration)||30; tr.style.animationDelay=(-(1+T/D)*dur)+'s'; m.classList.add('hold'); const io=new IntersectionObserver((es) => { if (es.some((e) => e.isIntersecting)) { m.classList.remove('hold'); io.disconnect(); } }, {threshold:0.6}); io.observe(m); });
+// Marquees: auto-scroll, pause on mouse hover, click/tap-and-drag (with a little fling) to browse.
+document.querySelectorAll('.marquee:not([hidden])').forEach((m) => {
+  const tr=m.querySelector('.track'), cs=getComputedStyle(tr);
+  const dur=parseFloat(cs.animationDuration)||45, dir=cs.animationDirection==='reverse'?1:-1;
+  const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  m.classList.add('js'); m.style.overflowX='hidden';
+  let D=0; const measure=() => { const gap=parseFloat(getComputedStyle(tr).columnGap)||0; D=tr.offsetWidth/2+gap/2; };
+  measure(); if (!D) return;
+  const wrap=(v) => { v%=D; if (v>0) v-=D; return v; };
+  let x=0, hold=false, hover=false, drag=null, v=0, last=0;
+  const first=tr.querySelector('[data-start]');
+  if (first) { x=wrap(m.clientWidth*0.6-(first.getBoundingClientRect().right-tr.getBoundingClientRect().left)); if (!still) { hold=true; const io=new IntersectionObserver((es) => { if (es.some((e) => e.isIntersecting)) { hold=false; io.disconnect(); } }, {threshold:0.6}); io.observe(m); } }
+  const paint=() => { tr.style.transform='translateX('+x+'px)'; };
+  const tick=(t) => { const dt=last?Math.min(t-last,50):16; last=t;
+    if (!drag) { if (Math.abs(v)>0.01) { x+=v*dt; v*=Math.pow(0.94,dt/16); } else { v=0; if (!hold&&!hover&&!still) x+=dir*D/dur*dt/1000; } x=wrap(x); }
+    paint(); requestAnimationFrame(tick); };
+  m.addEventListener('pointerenter', (e) => { if (e.pointerType==='mouse') hover=true; });
+  m.addEventListener('pointerleave', (e) => { if (e.pointerType==='mouse') hover=false; });
+  m.addEventListener('pointerdown', (e) => { if (e.button!==0) return; drag={id:e.pointerId,sx:e.clientX,x0:x,px:e.clientX,pt:e.timeStamp,moved:false}; v=0; hold=false; });
+  m.addEventListener('pointermove', (e) => { if (!drag||e.pointerId!==drag.id) return; const dx=e.clientX-drag.sx;
+    if (!drag.moved) { if (Math.abs(dx)<4) return; drag.moved=true; try { m.setPointerCapture(e.pointerId); } catch (_) {} m.classList.add('dragging'); }
+    const dt=e.timeStamp-drag.pt; if (dt>0) v=v*0.6+((e.clientX-drag.px)/dt)*0.4; drag.px=e.clientX; drag.pt=e.timeStamp; x=wrap(drag.x0+dx); });
+  const end=(e) => { if (!drag||e.pointerId!==drag.id) return; if (!drag.moved||e.timeStamp-drag.pt>80) v=0; v=Math.max(-3,Math.min(3,v)); drag=null; m.classList.remove('dragging'); };
+  m.addEventListener('pointerup', end); m.addEventListener('pointercancel', (e) => { if (drag&&e.pointerId===drag.id) { v=0; drag=null; m.classList.remove('dragging'); } });
+  m.addEventListener('dragstart', (e) => e.preventDefault());
+  new ResizeObserver(() => { measure(); x=wrap(x); }).observe(tr);
+  paint(); requestAnimationFrame(tick);
+});
 </script>
 </body>
 </html>
